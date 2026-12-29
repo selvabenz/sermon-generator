@@ -37,7 +37,7 @@ function KeyField({ id, label, value, onChange, children }: { id: string; label:
       <div className="mt-1 text-soft">{children}</div>
       <div className="mt-3 flex gap-2">
         <input id={id} className="field" type={show ? 'text' : 'password'} autoComplete="off" autoCapitalize="off" spellCheck={false} value={text} onBlur={flush} onChange={(e) => type(e.target.value)} placeholder="Paste your key" />
-        <button className="btn-quiet shrink-0" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+        <button type="button" className="btn-quiet shrink-0" aria-pressed={show} aria-label={`${show ? 'Hide' : 'Show'} ${label}`} aria-controls={id} onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
       </div>
     </div>
   )
@@ -66,7 +66,7 @@ export function SettingsPage({ settings, onChange }: { settings: Settings; onCha
       <details className="card p-5">
         <summary className="cursor-pointer font-semibold">Relay address</summary>
         <label className="mt-2 block text-soft" htmlFor="relay">Leave empty to use the standard relay. Your BT Servant key passes through this address, so change it only to a relay you trust.</label>
-        <input id="relay" className="field mt-3" type="url" placeholder={DEFAULT_RELAY} value={relay.text} onBlur={relay.flush} onChange={(e) => relay.type(e.target.value)} aria-describedby="relay-error" />
+        <input id="relay" className="field mt-3" type="url" placeholder={DEFAULT_RELAY} value={relay.text} onBlur={relay.flush} onChange={(e) => relay.type(e.target.value)} aria-describedby="relay-error" aria-invalid={Boolean(settings.relayUrl && !relayBase(settings.relayUrl)) || undefined} />
         <p id="relay-error" className="mt-2 text-warn" role="status">{settings.relayUrl && !relayBase(settings.relayUrl) && 'This address is not valid. It must start with https://'}</p>
       </details>
       <section className="pt-6">

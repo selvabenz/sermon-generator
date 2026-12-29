@@ -144,10 +144,10 @@ export function SermonSheet({ sermon, saved, bibles, settings, unsaved, onChange
         <section className="mt-8">
           <h2 className="text-lg font-semibold">Illustrations</h2>
           <div className="divide-y divide-line">
-            {sermon.findings.map((f) => (
+            {sermon.findings.map((f, i) => (
               <div key={f.id} className="py-5">
                 <FindingView finding={f} lang={lang} />
-                <button className="btn no-print -ml-5 text-warn" onClick={() => update({ findings: sermon.findings.filter((x) => x.id !== f.id) })}>Remove</button>
+                <button type="button" className="btn no-print -ml-5 text-warn" aria-label={`Remove illustration ${i + 1}`} onClick={() => update({ findings: sermon.findings.filter((x) => x.id !== f.id) })}>Remove</button>
               </div>
             ))}
           </div>
